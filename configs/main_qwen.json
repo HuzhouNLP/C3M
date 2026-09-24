@@ -1,0 +1,45 @@
+{
+  "experiment": "main",
+  "dataset_root": "/path/to/dataset",
+  "output_root": "../outputs/main_qwen",
+  "models": {
+    "execution": {
+      "model": "qwen3.8-flash",
+      "base_url": "https://example.invalid/v1",
+      "api_key_env": "EXECUTION_API_KEY",
+      "streamed": true
+    },
+    "judge": {
+      "model": "azure/gpt-5.6-sol",
+      "fallback_model": "openai/gpt-5.6-sol",
+      "base_url": "https://example.invalid/v1",
+      "alternate_base_url": "https://example.invalid/v1",
+      "api_key_env": "JUDGE_API_KEY"
+    },
+    "embedding": {
+      "model": "qwen3-vl-embedding",
+      "base_url": "https://example.invalid/compatible-mode/v1",
+      "api_key_env": "EMBEDDING_API_KEY"
+    }
+  },
+  "embedding_source_root": null,
+  "horizons": [
+    "32k",
+    "64k",
+    "128k"
+  ],
+  "methods": [
+    "resum-mm",
+    "moviechat-inspired-index",
+    "memrefine-index",
+    "cdrs-adapted",
+    "c3m-prospective-index"
+  ],
+  "workers": {
+    "api_concurrency": 128,
+    "episode_workers": 64,
+    "embedding_batch_size": 128,
+    "answer_batch_size": 128,
+    "judge_workers": 128
+  }
+}

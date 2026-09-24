@@ -1,0 +1,12 @@
+name: c3m
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - faiss-cpu=1.14.3
+  - "numpy>=2,<3"
+  - "pillow>=10,<13"
+  - pip:
+      - "openai>=1,<3"
+      - httpx

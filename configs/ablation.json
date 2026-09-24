@@ -1,0 +1,38 @@
+{
+  "experiment": "ablation",
+  "dataset_root": "/path/to/dataset",
+  "output_root": "../outputs/ablation",
+  "models": {
+    "execution": {
+      "model": "azure/gpt-5.6-sol",
+      "fallback_model": "openai/gpt-5.6-sol",
+      "base_url": "https://example.invalid/v1",
+      "alternate_base_url": "https://example.invalid/v1",
+      "api_key_env": "JUDGE_API_KEY"
+    },
+    "judge": {
+      "model": "azure/gpt-5.6-sol",
+      "fallback_model": "openai/gpt-5.6-sol",
+      "base_url": "https://example.invalid/v1",
+      "alternate_base_url": "https://example.invalid/v1",
+      "api_key_env": "JUDGE_API_KEY"
+    },
+    "embedding": {
+      "model": "qwen3-vl-embedding",
+      "base_url": "https://example.invalid/compatible-mode/v1",
+      "api_key_env": "EMBEDDING_API_KEY"
+    }
+  },
+  "manifest_root": "/path/to/dev34_manifests",
+  "axis": "all",
+  "cells": [
+    "h32k-c1",
+    "h64k-c1",
+    "h128k-c1",
+    "h128k-c0.5",
+    "h128k-c0.75",
+    "h128k-c1.25",
+    "h128k-c1.5",
+    "h128k-c1.75"
+  ]
+}
